@@ -1,0 +1,9 @@
+.box-in-hover {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.box-in-hover:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}

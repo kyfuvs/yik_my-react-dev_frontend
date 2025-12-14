@@ -1,0 +1,22 @@
+import React from 'react'
+import Inter_code from './MyTable_w-o-i_Fn/Inter_code'
+
+export default function I({yik=[],code,setYikId}) {
+    const i_code = Inter_code(code)
+    const image = i_code
+    const {name}= yik[i_code -1]
+  return (
+    <div className='px-2 flex flex-col align-center items-center cursor-pointer' 
+         onClick={()=>setYikId(i_code)}
+    >
+    <h5>{i_code}-{name}</h5>
+   
+    <img
+        src={`/images/yik_images/${image}.png`}
+        alt={image}
+        width={80}
+    /> 
+     <h5>互卦</h5>
+    </div>
+  )
+}

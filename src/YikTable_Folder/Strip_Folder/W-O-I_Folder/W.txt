@@ -1,0 +1,30 @@
+import React from 'react'
+import Wrong_code from './MyTable_w-o-i_Fn/Wrong_code'
+// import { useYik } from '../context/YikContext'
+import { useYik } from '../../../context/YikContext'
+
+
+export default function W() {
+    const { yik,code, setYikId } = useYik()
+    const w_code = Wrong_code(code)
+    const {name} = yik[w_code-1]
+    const image = w_code
+    const handleClick = () => {
+        setYikId(w_code)
+    }
+  return (
+    <div className='px-2 flex flex-col align-center items-center cursor-pointer' 
+         onClick={handleClick}
+    >
+    <h5>{w_code}-{name}</h5>
+
+    
+    <img
+        src={`/images/yik_images/${image}.png`}
+        alt={image}
+        width={80}
+    /> 
+     <h5>錯卦</h5>
+    </div>
+  )
+}
